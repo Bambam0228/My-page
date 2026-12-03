@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://juliangaliano.com/julian.jpg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Julian | IT, Cybersecurity &amp; Data">
-<meta property="og:description" content="Cybersecurity, project coordination and data analysis. Builder of Arena Companion.">
+<meta property="og:description" content="Cybersecurity, project coordination and data analysis. Builder of Meta Grimoire.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3 L58 13 V35 C58 50 47 59 32 62 C17 59 6 50 6 35 V13 Z' fill='%230e0a1f' stroke='%23b78cff' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,11 +26,11 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-
 a{color:var(--cyan);text-underline-offset:3px}
 a:hover{color:#d9c2ff}
 a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
-.page{max-width:1080px;margin:0 auto;padding-block:64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+.page{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding-block:64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
 .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
 .hero-text{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px}
-h1{margin:0;font-size:clamp(64px,13vw,112px);font-weight:800;line-height:.95;letter-spacing:-.03em}
+h1{margin:0;font-size:clamp(64px,13vw,112px);font-weight:800;line-height:.95;letter-spacing:-.03em;text-shadow:0 0 40px rgba(183,140,255,.35)}
 .lede{margin:0;font-size:21px;color:var(--muted);max-width:34ch}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;transition:background .2s,border-color .2s}
@@ -42,6 +42,7 @@ h1{margin:0;font-size:clamp(64px,13vw,112px);font-weight:800;line-height:.95;let
 .photo{width:100%;max-width:260px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--cyan);box-shadow:0 0 0 10px var(--panel),0 0 40px rgba(183,140,255,.45)}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.roles .tile-it{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .tile b{display:block;color:var(--cyan);font-weight:600}
 .tile span{color:var(--muted);font-size:15px}
 .feature{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
@@ -49,7 +50,8 @@ h1{margin:0;font-size:clamp(64px,13vw,112px);font-weight:800;line-height:.95;let
 .shot img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .gallery{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .gallery .shot{flex:none;width:100%}
-.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .thumb{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;border-radius:8px;padding:4px;border:1px solid var(--line);background:var(--panel);transition:border-color .2s}
 .thumb img{width:100%;height:auto;aspect-ratio:1400/754;object-fit:cover;object-position:center top;border-radius:5px;display:block;opacity:.7;transition:opacity .2s}
 .thumb span{font-size:12px;text-align:center;color:var(--muted)}
@@ -84,27 +86,22 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border
 .fullname{color:var(--muted);font-size:15px;margin-top:-8px}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 50% at 80% 10%,rgba(140,90,255,.18),transparent 70%),radial-gradient(50% 40% at 10% 90%,rgba(90,60,200,.14),transparent 70%)}
-.page{position:relative;z-index:1}
-.tile,.card,.feature{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-h1{text-shadow:0 0 40px rgba(183,140,255,.35)}
 .status{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);font-size:14px;font-weight:600;color:var(--fg)}
 .pulse{width:9px;height:9px;border-radius:50%;background:#6ee7a0;box-shadow:0 0 0 0 rgba(110,231,160,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(110,231,160,0)}100%{box-shadow:0 0 0 0 rgba(110,231,160,0)}}
 .sec .chips .chip{background:var(--panel);font-size:15px;padding:8px 16px}
 .toolgroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.toolgroup{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.toolgroup{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.toolgroup.tile-it{padding:16px 20px}
 .toolgroup h3{margin:0;font-size:16px;font-weight:600;color:var(--cyan)}
 .sec .toolgroup .chip{background:rgba(183,140,255,.06);font-size:14px;padding:6px 13px}
 .toolgroup:last-child:nth-child(odd){grid-column:1/-1}
 
-.toolgroup.tile-it{padding:16px 20px;gap:0}
-.toolgroup .tile-row h3{margin:0}
 .drop .chips{margin-top:10px;padding:14px 0 2px;border-top:1px solid var(--line2)}
 .toolgroup .drop-inner::after{display:none}
 .toolgroup .tile-row{cursor:pointer}
 @media (max-width:640px){.toolgroups{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
-.lc-p.me{background:linear-gradient(160deg,#4b2f8f,#241552);border-color:var(--cyan)}
 .cert{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;gap:24px}
 .cert-badge{width:112px;height:112px;flex:none;filter:grayscale(1) brightness(.5);opacity:.85;transition:filter .8s,opacity .8s}
 .cert.done .cert-badge{filter:drop-shadow(0 0 14px rgba(255,90,110,.55)) drop-shadow(0 0 28px rgba(183,140,255,.35));opacity:1;animation:lightup 1.4s ease-out}
@@ -163,9 +160,8 @@ h1{text-shadow:0 0 40px rgba(183,140,255,.35)}
 @keyframes tilt{0%,60%,100%{transform:rotate(0)}70%,88%{transform:rotate(-8deg)}}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.raccoon-sit *{animation:none!important}}
-.roles:has(.tile-it){grid-template-columns:repeat(2,minmax(0,1fr))}
+.roles:has(.tile-it){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 @media (max-width:760px){.roles:has(.tile-it){grid-template-columns:1fr}}
-.roles:has(.tile-it){align-items:start}
 .tile-it{padding-top:14px;padding-bottom:14px}
 .tile-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .tile-row b{font-size:18px}
@@ -195,12 +191,13 @@ h1{text-shadow:0 0 40px rgba(183,140,255,.35)}
 <script>
 (function(){
 var c=document.getElementById('stars'),x=c.getContext('2d'),stars=[],w,h,dpr,still=matchMedia('(prefers-reduced-motion: reduce)').matches,last=0,run=true,shot=null,nextShot=25000,ufo=null,nextUfo=45000;
+var glow=document.createElement('canvas'),gx=glow.getContext('2d');glow.width=glow.height=64;(function(){var g=gx.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(183,140,255,.35)');g.addColorStop(1,'rgba(183,140,255,0)');gx.fillStyle=g;gx.fillRect(0,0,64,64)})();
 function size(){dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);
  var n=Math.round(w*h/9000);stars=[];for(var i=0;i<n;i++){var big=Math.random()<.08;stars.push({x:Math.random()*w,y:Math.random()*h,r:big?1.4+Math.random()*1.2:.4+Math.random()*.9,p:Math.random()*6.28,s:.6+Math.random()*1.6,big:big,hue:Math.random()<.5?'255,255,255':'214,190,255'})}draw(0)}
 function draw(t){x.clearRect(0,0,w,h);for(var i=0;i<stars.length;i++){var s=stars[i],a=still?.7:.35+.65*(.5+.5*Math.sin(s.p+t/1000*s.s));
  x.fillStyle='rgba('+s.hue+','+a+')';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill();
  if(s.big){x.strokeStyle='rgba('+s.hue+','+a*.5+')';x.lineWidth=.6;x.beginPath();x.moveTo(s.x-s.r*4,s.y);x.lineTo(s.x+s.r*4,s.y);x.moveTo(s.x,s.y-s.r*4);x.lineTo(s.x,s.y+s.r*4);x.stroke();
- var g=x.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*6);g.addColorStop(0,'rgba(183,140,255,'+a*.35+')');g.addColorStop(1,'rgba(183,140,255,0)');x.fillStyle=g;x.beginPath();x.arc(s.x,s.y,s.r*6,0,6.283);x.fill()}}
+ x.globalAlpha=a;x.drawImage(glow,s.x-s.r*6,s.y-s.r*6,s.r*12,s.r*12);x.globalAlpha=1}}
  if(still)return;
  if(!ufo&&t>=nextUfo&&!shot){var d=Math.random()<.5?1:-1;ufo={t0:t,dir:d,y:h*(.14+Math.random()*.22),dur:8000+Math.random()*3000,sc:Math.max(.7,Math.min(1.1,w/1200))}}
  if(ufo){var q=(t-ufo.t0)/ufo.dur;if(q>=1){ufo=null;nextUfo=t+30000+Math.random()*60000}else{drawUfo(ufo,q,t)}}
@@ -417,18 +414,19 @@ size();if(!still)requestAnimationFrame(loop);
 </section>
 <section class="feature">
 <div class="gallery">
-<a class="shot" href="https://missingarsenal.netlify.app" target="_blank" rel="noopener"><img id="shot-img" src="arena-companion.jpg" alt="Arena Companion news page: Flesh and Blood stories from official and community sources, shown as cards hung on chains" width="1400" height="754" loading="lazy" decoding="async"></a>
-<div class="thumbs" role="group" aria-label="Arena Companion screenshots">
-<button type="button" class="thumb" data-src="arena-companion.jpg" data-alt="Arena Companion news page: Flesh and Blood stories from official and community sources, shown as cards hung on chains" aria-pressed="true"><img src="arena-companion.jpg" alt="" width="1400" height="754" loading="lazy" decoding="async"><span>News</span></button>
-<button type="button" class="thumb" data-src="arena-prices.jpg" data-alt="Arena Companion price movers page: Flesh and Blood cards rising in price on TCGplayer, with a 30-day price chart" aria-pressed="false"><img src="arena-prices.jpg" alt="" width="1400" height="751" loading="lazy" decoding="async"><span>Price movers</span></button>
-<button type="button" class="thumb" data-src="arena-standings.jpg" data-alt="Arena Companion Living Legend standings: a table of heroes with their points and progress toward 1,000" aria-pressed="false"><img src="arena-standings.jpg" alt="" width="1400" height="764" loading="lazy" decoding="async"><span>Standings</span></button>
+<a class="shot" href="https://metabook.juliancruz0228.workers.dev" target="_blank" rel="noopener"><img id="shot-img" src="meta-home.webp" alt="Meta Grimoire home page: what's winning in cEDH, Modern, Standard, Legacy and Pauper this week, with three random Magic cards and chapters for the top 10, tournaments and meta hubs" width="1400" height="763" loading="lazy" decoding="async"></a>
+<div class="thumbs" role="group" aria-label="Meta Grimoire screenshots">
+<button type="button" class="thumb" data-src="meta-home.webp" data-alt="Meta Grimoire home page: what's winning in cEDH, Modern, Standard, Legacy and Pauper this week, with three random Magic cards and chapters for the top 10, tournaments and meta hubs" aria-pressed="true"><img src="meta-home-thumb.webp" alt="" width="480" height="262" loading="lazy" decoding="async"><span>Meta</span></button>
+<button type="button" class="thumb" data-src="meta-events.webp" data-alt="Meta Grimoire tournaments page: recent Modern events with player counts and the winning deck" aria-pressed="false"><img src="meta-events-thumb.webp" alt="" width="480" height="258" loading="lazy" decoding="async"><span>Tournaments</span></button>
+<button type="button" class="thumb" data-src="meta-colors.webp" data-alt="Meta Grimoire color search: a clickable color pie and a search box for guild and shard names like Boros or Esper" aria-pressed="false"><img src="meta-colors-thumb.webp" alt="" width="480" height="259" loading="lazy" decoding="async"><span>Colors</span></button>
+<button type="button" class="thumb" data-src="meta-hub.webp" data-alt="Meta Grimoire cEDH hub: the most played commanders with meta share and conversion rate" aria-pressed="false"><img src="meta-hub-thumb.webp" alt="" width="480" height="258" loading="lazy" decoding="async"><span>cEDH hub</span></button>
 </div>
 </div>
 <div class="feature-text">
 <span class="eyebrow" style="font-size:12px">Featured project</span>
-<h2>Arena Companion</h2>
-<p>A companion web app for Flesh and Blood players, with a news feed from official and community sources, daily TCGplayer price tracking with charts, Living Legend standings, deck and rules tools, and a play mode for the table. Built in a dark storybook style.</p>
-<a href="https://missingarsenal.netlify.app" target="_blank" rel="noopener" style="font-weight:600">Open the app →</a>
+<h2>Meta Grimoire</h2>
+<p>A Magic: The Gathering meta tracker that updates itself every morning, showing what's winning in cEDH, Modern, Standard, Legacy and Pauper. It pulls tournament results from several sites, ranks the top 10 decks of the week or month, and keeps full decklists with prices, mana curves and exports for Arena, MTGO and Moxfield. It also has a card lookup with every printing ever made, a color pie search, and a "What can I build?" tool that checks your collection against the top decks.</p>
+<a href="https://metabook.juliancruz0228.workers.dev" target="_blank" rel="noopener" style="font-weight:600">Open the site →</a>
 </div>
 </section>
 <section class="sec"><span class="eyebrow">Off the clock</span><h2>Hobbies</h2><div class="roles"><div class="tile"><b>Card collector</b><span>Collecting trading cards</span></div><div class="tile"><b>Competitive MTG player</b><span>Competing in Magic: The Gathering tournaments</span></div></div></section>
@@ -441,27 +439,30 @@ size();if(!still)requestAnimationFrame(loop);
 <footer><span>juliancruz0228@gmail.com</span><span>© 2026 Julian</span></footer>
 </main>
 <script>
-(function(){var main=document.getElementById('shot-img'),btns=document.querySelectorAll('.thumb');
+(function(){
+var main=document.getElementById('shot-img'),btns=document.querySelectorAll('.thumb');
 btns.forEach(function(b){b.addEventListener('click',function(){
  if(b.getAttribute('aria-pressed')==='true')return;
  btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
  main.style.opacity=0;setTimeout(function(){main.src=b.dataset.src;main.alt=b.dataset.alt;main.style.opacity=1},150);
-})})})();
-</script>
-<script>
-document.querySelectorAll('.cert').forEach(function(c){var p=parseFloat(getComputedStyle(c).getPropertyValue('--p'))||0;if(p>=100)c.classList.add('done')});
-</script>
-<script>
+})});
+document.querySelectorAll('.cert').forEach(function(c){if((parseFloat(getComputedStyle(c).getPropertyValue('--p'))||0)>=100)c.classList.add('done')});
 document.querySelectorAll('.rc-toggle').forEach(function(b){b.addEventListener('click',function(){
  var tile=b.closest('.tile-it'),open=tile.classList.toggle('open'),t=tile.querySelector('b,h3').textContent,tool=tile.classList.contains('toolgroup');
  b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',tool?(open?'Hide ':'Show ')+t+' tools':(open?'Hide my ':'Show my ')+t+' experience');
 })});
-document.querySelectorAll('.tile-it .drop-inner').forEach(function(d){
- function m(){var full=d.scrollHeight;d.style.setProperty('--full',full+'px');var c=d.querySelector('.chips');if(c){d.style.setProperty('--full',(full+6)+'px');d.style.setProperty('--peek','0px');return}var p=d.querySelector('.it-text'),cs=getComputedStyle(p),lh=parseFloat(cs.lineHeight);d.style.setProperty('--lh',lh+'px');d.style.setProperty('--peek',Math.ceil(p.offsetTop+parseFloat(cs.borderTopWidth)+parseFloat(cs.paddingTop)+2*lh+2)+'px')}
- m();addEventListener('resize',m);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(m);
-});
 document.querySelectorAll('.toolgroup .tile-row').forEach(function(r){r.addEventListener('click',function(e){if(!e.target.closest('.rc-toggle'))r.querySelector('.rc-toggle').click()})});
-document.querySelectorAll('.drop-inner').forEach(function(d){d.addEventListener('click',function(){var t=d.closest('.tile-it');if(!t.classList.contains('open'))t.querySelector('.rc-toggle').click()})});
+var drops=[].slice.call(document.querySelectorAll('.tile-it .drop-inner'));
+drops.forEach(function(d){d.addEventListener('click',function(){var t=d.closest('.tile-it');if(!t.classList.contains('open'))t.querySelector('.rc-toggle').click()})});
+function measure(){
+ var v=drops.map(function(d){var full=d.scrollHeight,p=d.querySelector('.it-text');
+  if(!p)return [full+6,0,0];var cs=getComputedStyle(p),lh=parseFloat(cs.lineHeight);
+  return [full,Math.ceil(p.offsetTop+parseFloat(cs.borderTopWidth)+parseFloat(cs.paddingTop)+2*lh+2),lh]});
+ drops.forEach(function(d,i){d.style.setProperty('--full',v[i][0]+'px');d.style.setProperty('--peek',v[i][1]+'px');if(v[i][2])d.style.setProperty('--lh',v[i][2]+'px')});
+}
+measure();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(measure,150)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+})();
 </script>
 </body>
 </html>
