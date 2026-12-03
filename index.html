@@ -151,9 +151,28 @@ h1{text-shadow:0 0 40px rgba(183,140,255,.35)}
 @keyframes tilt{0%,60%,100%{transform:rotate(0)}70%,88%{transform:rotate(-8deg)}}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.raccoon-sit *{animation:none!important}}
-.roles:has(.tile-it){grid-template-columns:repeat(3,minmax(0,1fr))}
+.roles:has(.tile-it){grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:760px){.roles:has(.tile-it){grid-template-columns:1fr}}
-.tile-it{grid-column:1/-1}
+.roles:has(.tile-it){align-items:start}
+.tile-it{padding-top:14px;padding-bottom:14px}
+.tile-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tile-row b{font-size:18px}
+.rc-toggle{flex:none;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:rgba(183,140,255,.08);color:var(--cyan);cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+.rc-toggle svg{width:22px;height:22px;display:block;transition:transform .3s ease}
+.rc-toggle:hover{border-color:var(--cyan);box-shadow:0 0 14px rgba(183,140,255,.35);background:rgba(183,140,255,.14)}
+.rc-toggle[aria-expanded="true"]{border-color:var(--cyan);background:rgba(183,140,255,.16)}
+.rc-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.rc-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.drop-inner{position:relative;max-height:var(--peek,110px);overflow:hidden;cursor:pointer;transition:max-height .45s ease}
+.drop .it-text{margin:10px 0 0;padding-top:14px;border-top:1px solid var(--line2)}
+.drop-inner::after{content:"";position:absolute;left:-4px;right:-4px;bottom:0;height:calc(var(--lh,27px) + 4px);pointer-events:none;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background:linear-gradient(to bottom,transparent 20%,rgba(27,20,51,.85) 100%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);
+  transition:opacity .3s ease}
+.tile-it.open .drop-inner{max-height:var(--full,600px);cursor:auto}
+.tile-it.open .drop-inner::after{opacity:0}
+@media (prefers-reduced-motion:reduce){.rc-toggle,.rc-toggle *,.drop-inner,.drop-inner::after{transition:none!important}}
+
 .it-text{margin:6px 0 0;color:var(--muted);font-size:16px;line-height:1.7;max-width:72ch}
 @media (max-width:640px){.page{padding-block:40px;gap:44px}.shield{order:-1;flex-basis:100%;justify-content:flex-start}.photo{max-width:160px}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
@@ -231,10 +250,10 @@ size();if(!still)requestAnimationFrame(loop);
 <div class="shield"><img src="julian.jpg" alt="Photo of Julián" width="600" height="600" decoding="async" class="photo"></div>
 </header>
 <section class="roles" aria-label="What I do">
-<div class="tile tile-it"><b>IT</b><p class="it-text">Hands-on IT in professional and enterprise environments: I've installed, routed and terminated CAT6 cabling, punched down patch panels, and set up switches and network racks. I build, diagnose and repair computers, and get workstations ready at scale with OS installs, disk cloning, imaging and domain joins. And when something breaks, I'm the help desk guy who troubleshoots it with the user and tracks the ticket until it's fixed.</p></div>
-<div class="tile"><b>Cybersecurity</b><span>Keeping systems and data safe.</span></div>
-<div class="tile"><b>Project Coordinator</b><span>Keeping projects on track.</span></div>
-<div class="tile"><b>Data Analyst</b><span>Turning data into answers.</span></div>
+<div class="tile tile-it"><div class="tile-row"><b>IT</b><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="more-1" aria-label="Show my IT experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="more-1"><div class="drop-inner"><p class="it-text">Hands-on IT in professional and enterprise environments: I've installed, routed and terminated CAT6 cabling, punched down patch panels, and set up switches and network racks. On the hardware side, I build, diagnose and repair computers and get workstations ready at scale with OS installs, disk cloning, imaging and domain joins. And when something breaks, I'm the help desk guy who troubleshoots it with the user and tracks the ticket until it's fixed.</p></div></div></div>
+<div class="tile tile-it"><div class="tile-row"><b>Cybersecurity</b><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="more-2" aria-label="Show my Cybersecurity experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="more-2"><div class="drop-inner"><p class="it-text">Rolling out cybersecurity across real enterprise sites is a big part of my work, from Fortinet Security Fabric deployments with firewalls, network segmentation and intrusion prevention, to the security cameras and badge access control that protect the buildings themselves. On the identity side, I've worked on credential systems, comparing authentication and access control options so the right people get in and nobody else does. Right now I'm sharpening my skills in network scanning and vulnerability assessment, because finding the holes before someone else does is the whole point.</p></div></div></div>
+<div class="tile tile-it"><div class="tile-row"><b>Project Coordinator</b><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="more-3" aria-label="Show my Project Coordinator experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="more-3"><div class="drop-inner"><p class="it-text">From the first quote to the final install, I coordinate technology projects, planning scope, schedules and milestones for cybersecurity, network, software and physical security rollouts. Vendor proposals, budgets, cost justifications and procurement paperwork all run through me, with requirements like BABA, SAM.gov and HIPAA kept in check. Along the way I keep IT, leadership and the clinical teams on the same page, using ITIL 4 and Agile habits to make each project run smoother than the last.</p></div></div></div>
+<div class="tile tile-it"><div class="tile-row"><b>Data Analyst</b><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="more-4" aria-label="Show my Data Analyst experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="more-4"><div class="drop-inner"><p class="it-text">Turning raw data into answers starts with the unglamorous part: cleaning, transforming and validating datasets so the numbers can actually be trusted. From there, Power BI dashboards and interactive reports bring out historical trends, KPIs, correlations and side-by-side comparisons that support real decisions in operations and finance. Under the hood, SQL queries on relational databases do the digging and pull exactly the data each question needs.</p></div></div></div>
 </section>
 <section class="sec">
 <span class="eyebrow">Toolbox</span><h2>Tools I work with</h2>
@@ -426,6 +445,17 @@ btns.forEach(function(b){b.addEventListener('click',function(){
 </script>
 <script>
 document.querySelectorAll('.cert').forEach(function(c){var p=parseFloat(getComputedStyle(c).getPropertyValue('--p'))||0;if(p>=100)c.classList.add('done')});
+</script>
+<script>
+document.querySelectorAll('.rc-toggle').forEach(function(b){b.addEventListener('click',function(){
+ var tile=b.closest('.tile-it'),open=tile.classList.toggle('open'),t=tile.querySelector('b').textContent;
+ b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',(open?'Hide my ':'Show my ')+t+' experience');
+})});
+document.querySelectorAll('.tile-it .drop-inner').forEach(function(d){
+ function m(){var full=d.scrollHeight;d.style.setProperty('--full',full+'px');var p=d.querySelector('.it-text'),cs=getComputedStyle(p),lh=parseFloat(cs.lineHeight);d.style.setProperty('--lh',lh+'px');d.style.setProperty('--peek',Math.ceil(p.offsetTop+parseFloat(cs.borderTopWidth)+parseFloat(cs.paddingTop)+2*lh+2)+'px')}
+ m();addEventListener('resize',m);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(m);
+});
+document.querySelectorAll('.drop-inner').forEach(function(d){d.addEventListener('click',function(){var t=d.closest('.tile-it');if(!t.classList.contains('open'))t.querySelector('.rc-toggle').click()})});
 </script>
 </body>
 </html>
