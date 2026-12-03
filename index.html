@@ -91,6 +91,18 @@ h1{text-shadow:0 0 40px rgba(183,140,255,.35)}
 .pulse{width:9px;height:9px;border-radius:50%;background:#6ee7a0;box-shadow:0 0 0 0 rgba(110,231,160,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(110,231,160,0)}100%{box-shadow:0 0 0 0 rgba(110,231,160,0)}}
 .sec .chips .chip{background:var(--panel);font-size:15px;padding:8px 16px}
+.toolgroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.toolgroup{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.toolgroup h3{margin:0;font-size:16px;font-weight:600;color:var(--cyan)}
+.sec .toolgroup .chip{background:rgba(183,140,255,.06);font-size:14px;padding:6px 13px}
+.toolgroup:last-child:nth-child(odd){grid-column:1/-1}
+
+.toolgroup.tile-it{padding:16px 20px;gap:0}
+.toolgroup .tile-row h3{margin:0}
+.drop .chips{margin-top:10px;padding:14px 0 2px;border-top:1px solid var(--line2)}
+.toolgroup .drop-inner::after{display:none}
+.toolgroup .tile-row{cursor:pointer}
+@media (max-width:640px){.toolgroups{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
 .lc-p.me{background:linear-gradient(160deg,#4b2f8f,#241552);border-color:var(--cyan)}
 .cert{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;gap:24px}
@@ -257,21 +269,14 @@ size();if(!still)requestAnimationFrame(loop);
 </section>
 <section class="sec">
 <span class="eyebrow">Toolbox</span><h2>Tools I work with</h2>
-<div class="chips">
-<span class="chip">Microsoft Word</span>
-<span class="chip">Microsoft Excel</span>
-<span class="chip">Microsoft PowerPoint</span>
-<span class="chip">Power BI</span>
-<span class="chip">Clonezilla</span>
-<span class="chip">Rufus</span>
-<span class="chip">PuTTY</span>
-<span class="chip">Virtual machines (VirtualBox)</span>
-<span class="chip">Active Directory</span>
-<span class="chip">eCW (eClinicalWorks)</span>
-<span class="chip">SysAid</span>
-<span class="chip">GitHub</span>
-<span class="chip">Cloudflare</span>
-<span class="chip">Claude (AI assistant)</span>
+<div class="toolgroups">
+<div class="toolgroup tile-it"><div class="tile-row"><h3>IT Infrastructure &amp; Technical Support</h3><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="tools-1" aria-label="Show IT Infrastructure & Technical Support tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="tools-1"><div class="drop-inner"><div class="chips"><span class="chip">Windows</span><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">SysAid</span><span class="chip">Clonezilla</span><span class="chip">Rufus</span><span class="chip">VirtualBox</span><span class="chip">PuTTY</span><span class="chip">Network Switches</span><span class="chip">Network Racks</span><span class="chip">Patch Panels</span><span class="chip">CAT6 Cabling</span></div></div></div></div>
+<div class="toolgroup tile-it"><div class="tile-row"><h3>Cybersecurity &amp; Networking</h3><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="tools-2" aria-label="Show Cybersecurity & Networking tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="tools-2"><div class="drop-inner"><div class="chips"><span class="chip">Fortinet Security Fabric</span><span class="chip">FortiSwitch</span><span class="chip">FortiAP</span><span class="chip">Cloudflare</span><span class="chip">Kali Linux</span><span class="chip">Linux Terminal</span><span class="chip">Access Control Systems</span><span class="chip">Credential Management</span><span class="chip">CCTV Systems</span></div></div></div></div>
+<div class="toolgroup tile-it"><div class="tile-row"><h3>Project Coordination &amp; Productivity</h3><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="tools-3" aria-label="Show Project Coordination & Productivity tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="tools-3"><div class="drop-inner"><div class="chips"><span class="chip">Microsoft 365</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft Excel</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Microsoft Outlook</span><span class="chip">Microsoft Teams</span><span class="chip">Adobe Acrobat</span><span class="chip">SAM.gov</span></div></div></div></div>
+<div class="toolgroup tile-it"><div class="tile-row"><h3>Data Analytics &amp; Business Intelligence</h3><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="tools-4" aria-label="Show Data Analytics & Business Intelligence tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="tools-4"><div class="drop-inner"><div class="chips"><span class="chip">Power BI</span><span class="chip">Microsoft Excel</span><span class="chip">Pivot Tables</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">CSV</span><span class="chip">Data Visualization</span></div></div></div></div>
+<div class="toolgroup tile-it"><div class="tile-row"><h3>Healthcare IT &amp; Enterprise Applications</h3><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="tools-5" aria-label="Show Healthcare IT & Enterprise Applications tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="tools-5"><div class="drop-inner"><div class="chips"><span class="chip">eClinicalWorks V12</span><span class="chip">EHR Systems</span><span class="chip">Clinical Rule Engine</span><span class="chip">Clinical Workflow Configuration</span><span class="chip">Clinical Templates</span><span class="chip">Smart Forms</span></div></div></div></div>
+<div class="toolgroup tile-it"><div class="tile-row"><h3>Development &amp; Web Technologies</h3><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="tools-6" aria-label="Show Development & Web Technologies tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="tools-6"><div class="drop-inner"><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">REST APIs</span><span class="chip">GitHub</span><span class="chip">Netlify</span><span class="chip">Cloudflare</span></div></div></div></div>
+<div class="toolgroup tile-it"><div class="tile-row"><h3>Artificial Intelligence</h3><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="tools-7" aria-label="Show Artificial Intelligence tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="tools-7"><div class="drop-inner"><div class="chips"><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Prompt Engineering</span><span class="chip">AI-Assisted Development</span><span class="chip">AI-Assisted Analysis</span></div></div></div></div>
 </div>
 </section>
 <section class="sec"><span class="eyebrow">Career</span><h2>Experience</h2><div class="timeline"><div class="job"><span class="when">Oct 2025 – Present · Mayagüez, PR</span><h3>Project Coordinator · MEDX Cybersecurity Project</h3><p>Coordinate the installation and deployment of security cameras, network switches and servers, and help put cybersecurity and physical security measures in place across project sites.</p></div><div class="job"><span class="when">Feb 2025 – May 2025 · Mayagüez, PR</span><h3>IT Intern · MEDX</h3><p>Programmed computers, installed and maintained software and hardware, and provided technical support.</p></div><div class="job"><span class="when">Aug 2023 – 2025 · Mayagüez, PR</span><h3>IT Department · PUCPR</h3><p>Helped users with computer issues, troubleshot and repaired hardware, built custom computers and kept servers running properly.</p></div></div></section>
@@ -403,12 +408,12 @@ size();if(!still)requestAnimationFrame(loop);
 </div>
 </section>
 <section class="two">
-<div class="card"><h3>Education</h3><div class="item"><b>Master's Degree in Information Technology</b><span>Northbridge University · Mayagüez, PR<br>Apr 2026 – Present</span></div><div class="item"><b>Information Systems (IT), Major Field of Study</b><span>Pontificia Universidad Católica · Mayagüez, PR<br>Aug 2020 – May 2025</span></div><div class="item"><b>High School Diploma</b><span>Lola Rodríguez de Tió · San Germán, PR<br>May 2020 · 3.6 GPA · Team leader</span></div></div>
-<div class="card"><h3>Activities</h3><div class="item"><b>Student Body Council</b><span>Secretary & Representative, Pontificia Universidad Católica</span></div><div class="item"><b>ACM</b><span>Member, Association for Computing Machinery</span></div><div class="item"><b>SkillsUSA</b><span>Member</span></div><div class="item"><b>PGA</b><span>Secretary, Pionero Gaming Association</span></div></div>
+<div class="card"><h3>Education</h3><div class="item"><b>Master's Degree in Information Technology</b><span>Northbridge University · Mayagüez, PR<br>Apr 2026 – Present</span></div><div class="item"><b>Information Systems (IT), Major Field of Study</b><span>Pontificia Universidad Católica · Mayagüez, PR<br>Aug 2020 – May 2025</span></div><div class="item"><b>High School Diploma</b><span>Lola Rodríguez de Tió · San Germán, PR<br>May 2020 · 3.6 GPA · Team leader</span></div></div></div></div>
+<div class="card"><h3>Activities</h3><div class="item"><b>Student Body Council</b><span>Secretary & Representative, Pontificia Universidad Católica</span></div><div class="item"><b>ACM</b><span>Member, Association for Computing Machinery</span></div><div class="item"><b>SkillsUSA</b><span>Member</span></div><div class="item"><b>PGA</b><span>Secretary, Pionero Gaming Association</span></div></div></div></div>
 </section>
 <section class="two">
-<div class="card"><h3>Skills</h3><div class="chips"><span class="chip">Computer setup &amp; imaging (cloning)</span><span class="chip">Network switch configuration</span><span class="chip">Data entry</span><span class="chip">Hardware installation & configuration</span><span class="chip">Technical support & troubleshooting</span><span class="chip">Team leadership</span><span class="chip">Multitasking</span><span class="chip">Fast worker & fast learner</span></div></div>
-<div class="card"><h3>Languages</h3><div class="chips"><span class="chip">Spanish</span><span class="chip">English</span></div></div>
+<div class="card"><h3>Skills</h3><div class="chips"><span class="chip">Computer setup &amp; imaging (cloning)</span><span class="chip">Network switch configuration</span><span class="chip">Data entry</span><span class="chip">Hardware installation & configuration</span><span class="chip">Technical support & troubleshooting</span><span class="chip">Team leadership</span><span class="chip">Multitasking</span><span class="chip">Fast worker & fast learner</span></div></div></div></div>
+<div class="card"><h3>Languages</h3><div class="chips"><span class="chip">Spanish</span><span class="chip">English</span></div></div></div></div>
 </section>
 <section class="feature">
 <div class="gallery">
@@ -448,13 +453,14 @@ document.querySelectorAll('.cert').forEach(function(c){var p=parseFloat(getCompu
 </script>
 <script>
 document.querySelectorAll('.rc-toggle').forEach(function(b){b.addEventListener('click',function(){
- var tile=b.closest('.tile-it'),open=tile.classList.toggle('open'),t=tile.querySelector('b').textContent;
- b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',(open?'Hide my ':'Show my ')+t+' experience');
+ var tile=b.closest('.tile-it'),open=tile.classList.toggle('open'),t=tile.querySelector('b,h3').textContent,tool=tile.classList.contains('toolgroup');
+ b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',tool?(open?'Hide ':'Show ')+t+' tools':(open?'Hide my ':'Show my ')+t+' experience');
 })});
 document.querySelectorAll('.tile-it .drop-inner').forEach(function(d){
- function m(){var full=d.scrollHeight;d.style.setProperty('--full',full+'px');var p=d.querySelector('.it-text'),cs=getComputedStyle(p),lh=parseFloat(cs.lineHeight);d.style.setProperty('--lh',lh+'px');d.style.setProperty('--peek',Math.ceil(p.offsetTop+parseFloat(cs.borderTopWidth)+parseFloat(cs.paddingTop)+2*lh+2)+'px')}
+ function m(){var full=d.scrollHeight;d.style.setProperty('--full',full+'px');var c=d.querySelector('.chips');if(c){d.style.setProperty('--full',(full+6)+'px');d.style.setProperty('--peek','0px');return}var p=d.querySelector('.it-text'),cs=getComputedStyle(p),lh=parseFloat(cs.lineHeight);d.style.setProperty('--lh',lh+'px');d.style.setProperty('--peek',Math.ceil(p.offsetTop+parseFloat(cs.borderTopWidth)+parseFloat(cs.paddingTop)+2*lh+2)+'px')}
  m();addEventListener('resize',m);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(m);
 });
+document.querySelectorAll('.toolgroup .tile-row').forEach(function(r){r.addEventListener('click',function(e){if(!e.target.closest('.rc-toggle'))r.querySelector('.rc-toggle').click()})});
 document.querySelectorAll('.drop-inner').forEach(function(d){d.addEventListener('click',function(){var t=d.closest('.tile-it');if(!t.classList.contains('open'))t.querySelector('.rc-toggle').click()})});
 </script>
 </body>
