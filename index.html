@@ -151,6 +151,10 @@ h1{text-shadow:0 0 40px rgba(183,140,255,.35)}
 @keyframes tilt{0%,60%,100%{transform:rotate(0)}70%,88%{transform:rotate(-8deg)}}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.raccoon-sit *{animation:none!important}}
+.roles:has(.tile-it){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.roles:has(.tile-it){grid-template-columns:1fr}}
+.tile-it{grid-column:1/-1}
+.it-text{margin:6px 0 0;color:var(--muted);font-size:16px;line-height:1.7;max-width:72ch}
 @media (max-width:640px){.page{padding-block:40px;gap:44px}.shield{order:-1;flex-basis:100%;justify-content:flex-start}.photo{max-width:160px}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
@@ -227,7 +231,7 @@ size();if(!still)requestAnimationFrame(loop);
 <div class="shield"><img src="julian.jpg" alt="Photo of Julián" width="600" height="600" decoding="async" class="photo"></div>
 </header>
 <section class="roles" aria-label="What I do">
-<div class="tile"><b>IT</b><span>Supporting users, hardware and servers.</span></div>
+<div class="tile tile-it"><b>IT</b><p class="it-text">Hands-on IT in professional and enterprise environments: I've installed, routed and terminated CAT6 cabling, punched down patch panels, and set up switches and network racks. I build, diagnose and repair computers, and get workstations ready at scale with OS installs, disk cloning, imaging and domain joins. And when something breaks, I'm the help desk guy who troubleshoots it with the user and tracks the ticket until it's fixed.</p></div>
 <div class="tile"><b>Cybersecurity</b><span>Keeping systems and data safe.</span></div>
 <div class="tile"><b>Project Coordinator</b><span>Keeping projects on track.</span></div>
 <div class="tile"><b>Data Analyst</b><span>Turning data into answers.</span></div>
