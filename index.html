@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Julián J. Galiano Cruz | IT, Cybersecurity &amp; Data</title>
-<meta name="description" content="Julian: IT professional working in cybersecurity, project coordination and data analysis.">
+<meta name="description" content="Julián J. Galiano Cruz, IT professional in Mayagüez, Puerto Rico: IT support, cybersecurity, project coordination and data analysis. Fortinet, Active Directory, Power BI, SQL. Open to remote roles.">
 <meta name="theme-color" content="#0e0a1f">
 <link rel="canonical" href="https://juliangaliano.com/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Julián J. Galiano Cruz", "alternateName": "Julian Galiano", "url": "https://juliangaliano.com/", "image": "https://juliangaliano.com/julian.jpg", "jobTitle": "IT Project Coordinator", "address": {"@type": "PostalAddress", "addressLocality": "Mayagüez", "addressRegion": "PR", "addressCountry": "US"}, "sameAs": ["https://www.linkedin.com/in/juli%C3%A1n-galiano-360a47209/", "https://github.com/Bambam0228"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Pontificia Universidad Católica de Puerto Rico"}], "knowsLanguage": ["Spanish", "English"], "knowsAbout": ["IT support", "Help desk", "Cybersecurity", "Fortinet Security Fabric", "FortiSwitch", "FortiAP", "Network segmentation", "Active Directory", "Windows Server", "Disk imaging", "Clonezilla", "SysAid", "CAT6 cabling", "Network switches", "Access control systems", "CCTV systems", "Project coordination", "Procurement", "SAM.gov", "HIPAA", "ITIL 4", "Agile", "Data analysis", "Power BI", "SQL", "Microsoft Excel", "eClinicalWorks", "Kali Linux", "Vendor management", "SIEM", "Security operations"], "givenName": "Julián", "familyName": "Galiano Cruz", "description": "IT professional in Mayagüez, Puerto Rico working in IT support, cybersecurity, project coordination and data analysis. Open to remote roles.", "worksFor": {"@type": "Organization", "name": "MEDX Cybersecurity Project"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Northbridge University"}}</script>
 <meta property="og:url" content="https://juliangaliano.com/">
 <meta property="og:image" content="https://juliangaliano.com/julian.jpg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Julian | IT, Cybersecurity &amp; Data">
+<meta property="og:title" content="Julián J. Galiano Cruz | IT Support, Cybersecurity &amp; Data">
 <meta property="og:description" content="Cybersecurity, project coordination and data analysis. Builder of Meta Grimoire.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3 L58 13 V35 C58 50 47 59 32 62 C17 59 6 50 6 35 V13 Z' fill='%230e0a1f' stroke='%23b78cff' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +31,8 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6
 .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
 .hero-text{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px}
-h1{margin:0;font-size:clamp(64px,13vw,112px);font-weight:800;line-height:.95;letter-spacing:-.03em;text-shadow:0 0 40px rgba(183,140,255,.35)}
+.nick{margin:0;font-size:clamp(64px,13vw,112px);font-weight:800;line-height:.95;letter-spacing:-.03em;text-shadow:0 0 40px rgba(183,140,255,.35)}
+h1{margin:0}
 .lede{margin:0;font-size:21px;color:var(--muted);max-width:34ch}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;transition:background .2s,border-color .2s}
@@ -74,8 +76,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border
 .job:last-child{padding-bottom:0}
 .job::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
 .job h3{margin:0;font-size:20px;font-weight:600}
-.job .when{color:var(--cyan);font-size:14px}
-.job p{margin:6px 0 0;color:var(--muted);max-width:66ch}
+.job .when{display:block;color:var(--cyan);font-size:14px}
+.job .org{display:block;margin-top:2px;font-weight:600;font-size:15px}
+.job ul{margin:10px 0 0;padding-left:20px;color:var(--muted);max-width:70ch}
+.job li{margin:4px 0}
+.job li::marker{color:var(--cyan)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .card h3{margin:0;font-size:20px;font-weight:800}
@@ -83,7 +88,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border
 .item span{color:var(--muted);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line2);border-radius:999px;padding:6px 14px;font-size:14px}
-.fullname{color:var(--muted);font-size:15px;margin-top:-8px}
+.fullname{display:block;color:var(--muted);font-size:15px;font-weight:400;line-height:1.6;letter-spacing:0;text-shadow:none;margin-top:-8px}
+.contact{margin:0;color:var(--muted);font-size:15px}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 50% at 80% 10%,rgba(140,90,255,.18),transparent 70%),radial-gradient(50% 40% at 10% 90%,rgba(90,60,200,.14),transparent 70%)}
 .status{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);font-size:14px;font-weight:600;color:var(--fg)}
@@ -256,10 +262,11 @@ size();if(!still)requestAnimationFrame(loop);
 <header class="hero">
 <div class="hero-text">
 <span class="status"><span class="pulse" aria-hidden="true"></span>Open to opportunities · Remote preferred</span>
-<span class="eyebrow">Cybersecurity · Projects · Data</span>
-<h1>Julian</h1>
-<div class="fullname">Julián J. Galiano Cruz</div>
+<span class="eyebrow">IT Support · Cybersecurity · Project Coordination · Data Analysis</span>
+<p class="nick" aria-hidden="true">Julian</p>
+<h1 class="fullname">Julián J. Galiano Cruz</h1>
 <p class="lede">IT professional working in cybersecurity, project coordination and data analysis.</p>
+<p class="contact">Mayagüez, Puerto Rico</p>
 <div class="btns">
 <a class="btn primary" href="https://www.linkedin.com/in/juli%C3%A1n-galiano-360a47209/" target="_blank" rel="noopener">LinkedIn</a>
 <a class="btn ghost" href="https://github.com/Bambam0228" target="_blank" rel="noopener">GitHub</a>
@@ -275,7 +282,7 @@ size();if(!still)requestAnimationFrame(loop);
 <div class="tile tile-it"><div class="tile-row"><b>Data Analyst</b><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="more-4" aria-label="Show my Data Analyst experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="more-4"><div class="drop-inner"><p class="it-text">Turning raw data into answers starts with the unglamorous part: cleaning, transforming and validating datasets so the numbers can actually be trusted. From there, Power BI dashboards and interactive reports bring out historical trends, KPIs, correlations and side-by-side comparisons that support real decisions in operations and finance. Under the hood, SQL queries on relational databases do the digging and pull exactly the data each question needs.</p></div></div></div>
 </section>
 <section class="sec">
-<span class="eyebrow">Toolbox</span><h2>Tools I work with</h2>
+<span class="eyebrow">Toolbox</span><h2>Skills &amp; tools</h2>
 <div class="toolgroups">
 <div class="toolgroup tile-it"><div class="tile-row"><h3>IT Infrastructure &amp; Technical Support</h3><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="tools-1" aria-label="Show IT Infrastructure & Technical Support tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="tools-1"><div class="drop-inner"><div class="chips"><span class="chip">Windows</span><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">SysAid</span><span class="chip">Clonezilla</span><span class="chip">Rufus</span><span class="chip">VirtualBox</span><span class="chip">PuTTY</span><span class="chip">Network Switches</span><span class="chip">Network Racks</span><span class="chip">Patch Panels</span><span class="chip">CAT6 Cabling</span></div></div></div></div>
 <div class="toolgroup tile-it"><div class="tile-row"><h3>Cybersecurity &amp; Networking</h3><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="tools-2" aria-label="Show Cybersecurity & Networking tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="tools-2"><div class="drop-inner"><div class="chips"><span class="chip">Fortinet Security Fabric</span><span class="chip">FortiSwitch</span><span class="chip">FortiAP</span><span class="chip">Cloudflare</span><span class="chip">Kali Linux</span><span class="chip">Linux Terminal</span><span class="chip">Access Control Systems</span><span class="chip">Credential Management</span><span class="chip">CCTV Systems</span></div></div></div></div>
@@ -286,13 +293,15 @@ size();if(!still)requestAnimationFrame(loop);
 <div class="toolgroup tile-it"><div class="tile-row"><h3>Artificial Intelligence</h3><button type="button" class="rc-toggle" aria-expanded="false" aria-controls="tools-7" aria-label="Show Artificial Intelligence tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drop" id="tools-7"><div class="drop-inner"><div class="chips"><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Prompt Engineering</span><span class="chip">AI-Assisted Development</span><span class="chip">AI-Assisted Analysis</span></div></div></div></div>
 </div>
 </section>
-<section class="sec"><span class="eyebrow">Career</span><h2>Experience</h2><div class="timeline"><div class="job"><span class="when">Oct 2025 – Present · Mayagüez, PR</span><h3>Project Coordinator · MEDX Cybersecurity Project</h3><p>Coordinate the installation and deployment of security cameras, network switches and servers, and help put cybersecurity and physical security measures in place across project sites.</p></div><div class="job"><span class="when">Feb 2025 – May 2025 · Mayagüez, PR</span><h3>IT Intern · MEDX</h3><p>Programmed computers, installed and maintained software and hardware, and provided technical support.</p></div><div class="job"><span class="when">Aug 2023 – 2025 · Mayagüez, PR</span><h3>IT Department · PUCPR</h3><p>Helped users with computer issues, troubleshot and repaired hardware, built custom computers and kept servers running properly.</p></div></div></section>
+<section class="sec"><span class="eyebrow">Career</span><h2>Experience</h2><div class="timeline"><div class="job"><h3>Project Coordinator</h3><span class="org">MEDX Cybersecurity Project · Mayagüez, PR</span><span class="when">Oct 2025 – Present</span><ul><li>Coordinate cybersecurity, network and physical security projects across project sites, from vendor quotes to final installation.</li><li>Coordinate the vendors deploying the Fortinet Security Fabric: firewalls, FortiSwitch, FortiAP, network segmentation and intrusion prevention.</li><li>Oversee security camera (CCTV) and badge access control installations, and compare credential and authentication systems for leadership.</li><li>Install and organize network infrastructure: CAT6 cabling, patch panels, network switches and racks.</li><li>Manage proposals and communication with about 40 vendors, and prepare proposal comparisons, budgets, cost justifications and procurement documents, keeping BABA, SAM.gov and HIPAA requirements in check.</li><li>Keep IT, leadership and clinical teams aligned using ITIL 4 and Agile practices.</li></ul></div><div class="job"><h3>IT Intern</h3><span class="org">MEDX · Mayagüez, PR</span><span class="when">Feb 2025 – May 2025</span><ul><li>Imaged and prepared a large share of the main site's workstations: OS installs, disk cloning and imaging (Clonezilla, Rufus) and Active Directory domain joins.</li><li>Installed, maintained and repaired computer hardware and software.</li><li>Provided help desk support, troubleshooting with users and tracking tickets in SysAid until resolved.</li></ul></div><div class="job"><h3>IT Help Desk</h3><span class="org">Pontificia Universidad Católica de Puerto Rico (PUCPR) · Mayagüez, PR</span><span class="when">Aug 2023 – Mar 2025</span><ul><li>Supported students and staff with computer issues as first-line technical support.</li><li>Troubleshot and repaired hardware and built custom computers.</li><li>Helped keep campus servers running properly.</li></ul></div></div></section>
+<section class="sec"><span class="eyebrow">Hands-on</span><h2>Projects</h2><div class="timeline"><div class="job"><h3>Home SOC Lab (in progress)</h3><span class="org">Personal project · Virtual lab in VirtualBox</span><span class="when">Dec 2026 – Present</span><ul><li>Building a virtual security operations lab with an Active Directory domain and a SIEM, running attacks from Kali Linux.</li><li>Writing detections for those attacks and documenting the results.</li></ul></div></div></section>
+
 <section class="sec">
 <span class="eyebrow">Leveling up</span><h2>Certifications</h2>
 <div class="cert" style="--p:2">
-<img class="cert-badge" src="comptia-network-plus.webp" alt="CompTIA Network+ certification badge" width="224" height="224" loading="lazy" decoding="async">
+<img class="cert-badge" src="comptia-network-plus.webp" alt="CompTIA Network+ logo, certification in progress" width="224" height="224" loading="lazy" decoding="async">
 <div class="cert-body">
-<div class="cert-head"><h3>CompTIA Network+</h3><span class="cert-status">In progress · <b>2%</b></span></div>
+<div class="cert-head"><h3>CompTIA Network+</h3><span class="cert-status">In progress · expected <b>March 2027</b></span></div>
 <div class="track" role="progressbar" aria-label="CompTIA Network+ course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="2">
 <div class="track-bar"><div class="track-fill"></div></div>
 <div class="runner"><svg class="raccoon skate" viewBox="0 0 128 62" aria-hidden="true">
@@ -360,9 +369,9 @@ size();if(!still)requestAnimationFrame(loop);
 </div>
 </div>
 <div class="cert idle" style="--p:0">
-<img class="cert-badge" src="comptia-security-plus.webp" alt="CompTIA Security+ certification badge" width="224" height="224" loading="lazy" decoding="async">
+<img class="cert-badge" src="comptia-security-plus.webp" alt="CompTIA Security+ logo, planned certification" width="224" height="224" loading="lazy" decoding="async">
 <div class="cert-body">
-<div class="cert-head"><h3>CompTIA Security+</h3><span class="cert-status">Up next · <b>0%</b></span></div>
+<div class="cert-head"><h3>CompTIA Security+</h3><span class="cert-status"><b>Planned</b> after Network+</span></div>
 <div class="track" role="progressbar" aria-label="CompTIA Security+ course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
 <div class="track-bar"><div class="track-fill"></div></div>
 <div class="runner sit"><svg class="raccoon-sit" viewBox="0 0 70 72" aria-hidden="true">
@@ -418,12 +427,12 @@ size();if(!still)requestAnimationFrame(loop);
 </div>
 </section>
 <section class="two">
-<div class="card"><h3>Education</h3><div class="item"><b>Master's Degree in Information Technology</b><span>Northbridge University · Mayagüez, PR<br>Apr 2026 – Present</span></div><div class="item"><b>Information Systems (IT), Major Field of Study</b><span>Pontificia Universidad Católica · Mayagüez, PR<br>Aug 2020 – May 2025</span></div><div class="item"><b>High School Diploma</b><span>Lola Rodríguez de Tió · San Germán, PR<br>May 2020 · 3.6 GPA · Team leader</span></div></div></div></div>
-<div class="card"><h3>Activities</h3><div class="item"><b>Student Body Council</b><span>Secretary & Representative, Pontificia Universidad Católica</span></div><div class="item"><b>ACM</b><span>Member, Association for Computing Machinery</span></div><div class="item"><b>SkillsUSA</b><span>Member</span></div><div class="item"><b>PGA</b><span>Secretary, Pionero Gaming Association</span></div></div></div></div>
+<div class="card"><h3>Education</h3><div class="item"><b>Master's Degree in Information Technology</b><span>Northbridge University · Mayagüez, PR<br>Apr 2026 – Present</span></div><div class="item"><b>Bachelor of Business Administration (BBA) in Information Systems</b><span>Pontificia Universidad Católica de Puerto Rico · Mayagüez, PR<br>Aug 2020 – May 2025</span></div><div class="item"><b>High School Diploma</b><span>Lola Rodríguez de Tió · San Germán, PR<br>May 2020 · 3.6 GPA · Team leader</span></div></div>
+<div class="card"><h3>Activities</h3><div class="item"><b>Student Body Council</b><span>Secretary & Representative, Pontificia Universidad Católica</span></div><div class="item"><b>ACM</b><span>Member, Association for Computing Machinery</span></div><div class="item"><b>SkillsUSA</b><span>Member</span></div><div class="item"><b>PGA</b><span>Secretary, Pionero Gaming Association</span></div></div>
 </section>
 <section class="two">
-<div class="card"><h3>Skills</h3><div class="chips"><span class="chip">Computer setup &amp; imaging (cloning)</span><span class="chip">Network switch configuration</span><span class="chip">Data entry</span><span class="chip">Hardware installation & configuration</span><span class="chip">Technical support & troubleshooting</span><span class="chip">Team leadership</span><span class="chip">Multitasking</span><span class="chip">Fast worker & fast learner</span></div></div></div></div>
-<div class="card"><h3>Languages</h3><div class="chips"><span class="chip">Spanish</span><span class="chip">English</span></div></div></div></div>
+<div class="card"><h3>Skills</h3><div class="chips"><span class="chip">Computer setup &amp; imaging (cloning)</span><span class="chip">Network switch configuration</span><span class="chip">Data entry</span><span class="chip">Hardware installation & configuration</span><span class="chip">Technical support & troubleshooting</span><span class="chip">Team leadership</span><span class="chip">Multitasking</span><span class="chip">Fast worker & fast learner</span></div></div>
+<div class="card"><h3>Languages</h3><div class="chips"><span class="chip">Spanish</span><span class="chip">English</span></div></div>
 </section>
 <section class="feature">
 <div class="gallery">
